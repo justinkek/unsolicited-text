@@ -39,6 +39,15 @@ link is a product nothing installs on yet.
 | Codex | CLI | Local | [distributions/codex](distributions/codex) | Supported |
 | Codex | IDE extension | Local | | Not supported |
 
+## Google
+
+| Product | Surface | Where it runs | Install from | Support |
+| --- | --- | --- | --- | --- |
+| Antigravity | Desktop GUI | Local | [distributions/antigravity](distributions/antigravity) | Supported |
+| Antigravity | CLI | Local | [distributions/antigravity](distributions/antigravity) | Supported |
+| Antigravity | IDE | Local | | Not verified |
+| Gemini CLI | CLI | Local | | Not supported |
+
 ## ZCode
 
 | Product | Surface | Where it runs | Install from | Support |
@@ -57,6 +66,7 @@ link is a product nothing installs on yet.
 - **Cowork** - Every conversation runs on Anthropic's servers, whichever app starts it.
 - **Claude Code (Cloud)** - The container is rebuilt for every session, so a setting kept goes in an environment variable.
 - **Codex** - No hook runs until a person has trusted it, and an update un-trusts them all.
+- **Antigravity** - Antigravity has no event for a prompt, so the prompt hooks run before the first model call of each run of the agent loop. It has none for a permission request, a compaction, the end of a session or a subagent, and an MCP tool reaches a hook under a name the SDK cannot match. What a tool hook says reaches the agent before its next model call rather than with the result, and the hook is not shown what the tool returned.
 
 ## Note
 

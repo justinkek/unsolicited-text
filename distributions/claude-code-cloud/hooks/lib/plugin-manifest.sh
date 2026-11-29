@@ -52,3 +52,10 @@ plugin_session_start_hooks() {
   :
   printf '%s\n' 'load-rules.sh'
 }
+
+plugin_shipped_as() {
+  case "$1" in
+    rules) printf '%s' rules ;;
+    *) printf '%s' "$1" ;;
+  esac
+}
