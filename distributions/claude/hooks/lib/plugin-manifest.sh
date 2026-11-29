@@ -16,7 +16,7 @@ plugin_setting_default() {
     PROSE_LINE_CEILING) printf '%s' '8' ;;
     PROSE_WORD_CEILING) printf '%s' '120' ;;
     QUEUE_MAX_VISIBLE_ITEMS) printf '%s' '' ;;
-    QUEUE_EMOJI) printf '%s' 'off' ;;
+    QUEUE_EMOJI) printf '%s' 'on' ;;
     BREADCRUMB) printf '%s' 'off' ;;
     QUEUE_TREE) printf '%s' 'on-switch-only' ;;
   esac

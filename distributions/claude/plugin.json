@@ -1,6 +1,6 @@
 {
 	"name": "unsolicited-text",
-	"version": "0.6.9",
+	"version": "0.6.10",
 	"description": "Consent is important.",
 	"displayName": "unsolicited-text",
 	"license": "MIT",
@@ -51,7 +51,7 @@
 		},
 		"QUEUE_EMOJI": {
 			"kind": "switch",
-			"default": "off",
+			"default": "on",
 			"says": "`on` opens each item with an emoji as well as its word: ❓ Question, 🔍 Investigate, 🚦 Approve/Reject, 🌱 Prevent, 💤 Later. Say that a terminal with no emoji font shows a box instead"
 		},
 		"BREADCRUMB": {
