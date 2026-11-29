@@ -12,7 +12,7 @@
 #
 #   SessionStart       text            -> injectSteps, a system message
 #   PreInvocation      text            -> injectSteps, once per prompt
-#   PreToolUse         permission      -> decision and reason
+#   PreToolUse         permission      -> decision and reason, allow as auto_approve
 #   PreToolUse, PostToolUse  text      -> carried to the next model call
 #   Stop               decision block  -> decision continue
 #
@@ -28,7 +28,8 @@ here="$(cd "$(dirname "$0")" && pwd)"
 payload="$(cat)"
 
 # What Antigravity reads when there is nothing to say. PreToolUse has to carry
-# a decision, and allow leaves the call to Antigravity's own rules.
+# a decision, and allow is Antigravity's "no opinion": it hands the call on to
+# the next hook and then to Antigravity's own rules, which may still ask.
 nothing() {
   case "$event" in
     PreToolUse) printf '{"decision":"allow"}\n' ;;
@@ -147,11 +148,25 @@ case "$event" in
     ;;
   PreToolUse)
     carry
+    # A hook that allowed the call means it, as it would on Claude Code, so it
+    # is Antigravity's auto_approve: no prompt where Antigravity would have
+    # asked, though a rule the user or an admin set still holds. A hook that
+    # said nothing is plain allow, which leaves the call to everyone else.
+    #
+    # A script that read several entries out of one call answers once for each,
+    # a line apiece, and the strongest of them is the answer, merged as
+    # strongest_permission merges them: deny, then ask, then allow.
     jq --raw-input --slurp --compact-output '
-      (try fromjson catch null) as $json
-      | ($json | if type == "object" then .hookSpecificOutput // {} else {} end) as $out
-      | if ($out.permissionDecision // "") == "" then {decision: "allow"}
-        else {decision: (if ($out.permissionDecision | IN("deny", "ask", "allow")) then $out.permissionDecision else "deny" end),
+      [split("\n")[] | try fromjson catch null
+        | select(type == "object") | .hookSpecificOutput // {}
+        | select(type == "object" and (.permissionDecision // "") != "")
+        | .permissionDecision |= (if IN("deny", "ask", "allow") then . else "deny" end)] as $outs
+      | (first($outs[] | select(.permissionDecision == "deny"))
+         // first($outs[] | select(.permissionDecision == "ask"))
+         // first($outs[] | select(.permissionDecision == "allow"))
+         // null) as $out
+      | if $out == null then {decision: "allow"}
+        else {decision: (if $out.permissionDecision == "allow" then "auto_approve" else $out.permissionDecision end),
               reason: ($out.permissionDecisionReason // "")} end
     ' <<< "$answer"
     ;;
