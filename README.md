@@ -143,7 +143,7 @@ The agent remains concise even with longer sessions via skills, hooks and local 
 </tr>
 </table>
 
-Off unless you ask for it: a terminal with no emoji font shows a box instead.
+On unless you turn it off: a terminal with no emoji font shows a box instead.
 
 </details>
 

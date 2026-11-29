@@ -134,7 +134,8 @@ emoji_with() {
 }
 
 assert_equal "ON turns the emoji on" "$(emoji_with ON | head -1)" "$(emoji_with on | head -1)"
-assert_equal "and a value that is neither is the default" "$(emoji_with yes | head -1)" "0"
+assert_equal "and a value that is neither is the default" "$(emoji_with yes | head -1)" "$(emoji_with on | head -1)"
+assert_equal "while off turns them off" "$(emoji_with off | head -1)" "0"
 
 printf "\nTest group: every setting this plugin reads is one it declares\n"
 

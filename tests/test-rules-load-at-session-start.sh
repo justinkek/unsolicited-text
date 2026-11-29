@@ -284,7 +284,7 @@ printf '%s' "$on" | grep --quiet --fixed-strings 'Do not write a breadcrumb.'
 [ "$?" = "1" ]
 assert "and the refusal is gone when it is on" "$?" "both rules are printed"
 
-printf "\nTest group: the emoji are handed over only when they are asked for\n"
+printf "\nTest group: the emoji are handed over unless they are turned off\n"
 
 emoji_in() {
   python3 -c '
@@ -298,13 +298,13 @@ assert "the rules on disk carry emoji at all" "$?" "rules/reply-shape.md has non
 
 printed="$TMPDIR/printed"
 printf '%s' "$payload" | env HOME="$TMPDIR/home" UNSOLICITED_TEXT_PLAIN=1 bash "$LOADER" > "$printed" 2>/dev/null
-[ -z "$(emoji_in "$printed")" ]
-assert "none of them reaches a session by default" "$?" "the rules printed $(emoji_in "$printed")"
-
-printf '%s' "$payload" | env HOME="$TMPDIR/home" UNSOLICITED_TEXT_QUEUE_EMOJI=on env UNSOLICITED_TEXT_PLAIN=1 bash "$LOADER" > "$printed" 2>/dev/null
 [ "$(emoji_in "$printed")" = "$written" ]
-assert "and every one of them does when it is on" "$?" \
+assert "every one of them reaches a session by default" "$?" \
   "rules/reply-shape.md has $written and the session got $(emoji_in "$printed")"
+
+printf '%s' "$payload" | env HOME="$TMPDIR/home" UNSOLICITED_TEXT_QUEUE_EMOJI=off env UNSOLICITED_TEXT_PLAIN=1 bash "$LOADER" > "$printed" 2>/dev/null
+[ -z "$(emoji_in "$printed")" ]
+assert "and none of them does when it is off" "$?" "the rules printed $(emoji_in "$printed")"
 
 printf "\n%d passed, %d failed\n" "$pass" "$fail"
 [ "$fail" -eq 0 ]

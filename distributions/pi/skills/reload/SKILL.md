@@ -5,7 +5,7 @@ description: Print what unsolicited-text puts into a session at its start, when 
 
 # Reloading unsolicited-text
 
-Rendered from unsolicited-text 0.6.9. Say that version when asked which one
+Rendered from unsolicited-text 0.6.10. Say that version when asked which one
 is installed, and say it is the version this file was built from rather than one
 read off disk.
 
@@ -46,11 +46,11 @@ anything unsolicited-text printed earlier in this session.
 
   | Opens with | Holds |
   | --- | --- |
-  | `Question:` | anything I have to answer; the list number identifies it |
-  | `Investigate:` | a cause behind a defect, or an open uncertainty either way |
-  | `Approve/Reject:` | a call you made on your own to keep moving, raised in the reply that makes it rather than the one reporting the work it shaped, and work of yours that is finished and waiting on my call - a pull request in review among it, listed from the reply that opens it until I merge or close it. `Reject` from me means that work is wrong and comes back. `ok` or `approved` from me means Approve, and a bare `ok` against a numbered item approves that item. Approving a pull request means merge it now, with no further confirmation |
-  | `Prevent:` | a way a defect could have been caught sooner or stopped from recurring that needs my call, one item each |
-  | `Later:` | anything I deferred - acknowledge it in a few words and write no analysis, short answer or restatement of it |
+  | `❓ Question:` | anything I have to answer; the list number identifies it |
+  | `🔍 Investigate:` | a cause behind a defect, or an open uncertainty either way |
+  | `🚦 Approve/Reject:` | a call you made on your own to keep moving, raised in the reply that makes it rather than the one reporting the work it shaped, and work of yours that is finished and waiting on my call - a pull request in review among it, listed from the reply that opens it until I merge or close it. `Reject` from me means that work is wrong and comes back. `ok` or `approved` from me means Approve, and a bare `ok` against a numbered item approves that item. Approving a pull request means merge it now, with no further confirmation |
+  | `🌱 Prevent:` | a way a defect could have been caught sooner or stopped from recurring that needs my call, one item each |
+  | `💤 Later:` | anything I deferred - acknowledge it in a few words and write no analysis, short answer or restatement of it |
 
 - Every queue item is one line and carries nothing under it - no options, no sub-bullets, no explanation. The detail comes out when I pick it up.
 - The list is written like this:
@@ -58,15 +58,15 @@ anything unsolicited-text printed earlier in this session.
   ```
   `[queue]`
 
-  1. Question: ...?
-  2. Investigate: ...
-  3. Approve/Reject: ...
-  4. Prevent: ...
-  5. Later: ...
+  1. ❓ Question: ...?
+  2. 🔍 Investigate: ...
+  3. 🚦 Approve/Reject: ...
+  4. 🌱 Prevent: ...
+  5. 💤 Later: ...
   ```
 
 - Order the queue by what I pick up next. The item to pick up first comes first, a deferred item sinks below one that is not, and a branch sorts by the first item under it. The order is the pointer: nothing else says what comes next.
-- Every open question sits in the queue at once, none of them asked outside it. `Question:` is the only marker a question carries.
+- Every open question sits in the queue at once, none of them asked outside it. `❓ Question:` is the only marker a question carries.
 - An item stays listed in every reply until I pick it up or answer it, and comes off the moment I do. I decide when that is.
 - A queue question blocks the action it gates. Act on everything that does not depend on it.
 - Draw the queue as a list, except in the one reply that raises an item which neither serves nor closes the open thread: that reply draws the tree instead of the list. The reply after it is a list again.
@@ -75,7 +75,7 @@ anything unsolicited-text printed earlier in this session.
   ```
   unsolicited-text
   ├── drawing the tree
-  │   ├── Investigate: a leaf runs off the side of a phone  ← CURRENT
+  │   ├── 🔍 Investigate: a leaf runs off the side of a phone  ← CURRENT
   │   └── (2 pending)
   ├── queue marks (3 pending)
   └── onboarding (1 pending)

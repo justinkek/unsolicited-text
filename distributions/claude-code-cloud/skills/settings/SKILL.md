@@ -24,7 +24,7 @@ are the keys below without the `UNSOLICITED_TEXT_` they carry in the environment
 | `UNSOLICITED_TEXT_PROSE_LINE_CEILING` | `8` | the most non-blank lines of prose a reply may hold |
 | `UNSOLICITED_TEXT_PROSE_WORD_CEILING` | `120` | the most words of prose a reply may hold |
 | `UNSOLICITED_TEXT_QUEUE_MAX_VISIBLE_ITEMS` | unset, every item shown | shows only that many items, with a count of the rest. Say that an item out of sight may not come back, and that `0` shows the count alone |
-| `UNSOLICITED_TEXT_QUEUE_EMOJI` | `off` | `on` opens each item with an emoji as well as its word: ❓ Question, 🔍 Investigate, 🚦 Approve/Reject, 🌱 Prevent, 💤 Later. Say that a terminal with no emoji font shows a box instead |
+| `UNSOLICITED_TEXT_QUEUE_EMOJI` | `on` | `on` opens each item with an emoji as well as its word: ❓ Question, 🔍 Investigate, 🚦 Approve/Reject, 🌱 Prevent, 💤 Later. Say that a terminal with no emoji font shows a box instead |
 | `UNSOLICITED_TEXT_BREADCRUMB` | `off` | `on` opens every reply with the thread being worked on, `unsolicited-text › settings › breadcrumb`. Say that a session with one thread open shows nothing |
 | `UNSOLICITED_TEXT_QUEUE_TREE` | `on-switch-only` | draws the queue as a tree of threads rather than a numbered list, on the reply that raises an item off the open thread. `always-on` draws it in every reply, `off` in none. Say that only the branch being worked is drawn, the rest carrying a count, and that an item is opened by naming it rather than by its number |
 
@@ -122,7 +122,7 @@ A list setting's variable holds the same JSON object the file holds for it.
 
 ## Note
 
-Rendered from unsolicited-text 0.6.9. Say that version when asked which one is
+Rendered from unsolicited-text 0.6.10. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 
