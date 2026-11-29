@@ -5,7 +5,7 @@ description: Print what unsolicited-text puts into a session at its start, when 
 
 # Reloading unsolicited-text
 
-Rendered from unsolicited-text 0.6.8. Say that version when asked which one
+Rendered from unsolicited-text 0.6.9. Say that version when asked which one
 is installed, and say it is the version this file was built from rather than one
 read off disk.
 
@@ -50,7 +50,7 @@ anything unsolicited-text printed earlier in this session.
   | --- | --- |
   | `Question:` | anything I have to answer; the list number identifies it |
   | `Investigate:` | a cause behind a defect, or an open uncertainty either way |
-  | `Approve/Reject:` | a call you made on your own to keep moving, raised in the reply that makes it rather than the one reporting the work it shaped, and work of yours that is finished and waiting on my call - a pull request in review among it, listed from the reply that opens it until I merge or close it. `Reject` from me means that work is wrong and comes back |
+  | `Approve/Reject:` | a call you made on your own to keep moving, raised in the reply that makes it rather than the one reporting the work it shaped, and work of yours that is finished and waiting on my call - a pull request in review among it, listed from the reply that opens it until I merge or close it. `Reject` from me means that work is wrong and comes back. `ok` or `approved` from me means Approve, and a bare `ok` against a numbered item approves that item. Approving a pull request means merge it now, with no further confirmation |
   | `Prevent:` | a way a defect could have been caught sooner or stopped from recurring that needs my call, one item each |
   | `Later:` | anything I deferred - acknowledge it in a few words and write no analysis, short answer or restatement of it |
 
