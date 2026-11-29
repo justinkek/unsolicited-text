@@ -1,0 +1,73 @@
+{
+	"name": "unsolicited-text",
+	"version": "0.6.8",
+	"description": "Consent is important.",
+	"displayName": "unsolicited-text",
+	"license": "MIT",
+	"repository": "justinkek/unsolicited-text",
+	"ai-plugin-sdk": {
+		"version": "0.9.3"
+	},
+	"author": {
+		"name": "Justin Kek",
+		"email": "justinkekjq@gmail.com"
+	},
+	"ships": [
+		"rules"
+	],
+	"hooks": {
+		"session_start": [
+			"load-rules.sh"
+		],
+		"prompt": [
+			"remind-response-length.sh"
+		],
+		"stop": [
+			"note-long-reply.sh",
+			"note-long-queue.sh"
+		]
+	},
+	"settings": {
+		"PROSE_LINE_CEILING": {
+			"kind": "count",
+			"default": "8",
+			"says": "the most non-blank lines of prose a reply may hold"
+		},
+		"PROSE_WORD_CEILING": {
+			"kind": "count",
+			"default": "120",
+			"says": "the most words of prose a reply may hold"
+		},
+		"QUEUE_MAX_VISIBLE_ITEMS": {
+			"kind": "count",
+			"unset": "unset, every item shown",
+			"says": "shows only that many items, with a count of the rest. Say that an item out of sight may not come back, and that `0` shows the count alone",
+			"idle": {
+				"key": "QUEUE_TREE",
+				"value": "always-on",
+				"because": "draws no list",
+				"so": "limits nothing"
+			}
+		},
+		"QUEUE_EMOJI": {
+			"kind": "switch",
+			"default": "off",
+			"says": "`on` opens each item with an emoji as well as its word: ❓ Question, 🔍 Investigate, 🚦 Approve/Reject, 🌱 Prevent, 💤 Later. Say that a terminal with no emoji font shows a box instead"
+		},
+		"BREADCRUMB": {
+			"kind": "switch",
+			"default": "off",
+			"says": "`on` opens every reply with the thread being worked on, `unsolicited-text › settings › breadcrumb`. Say that a session with one thread open shows nothing"
+		},
+		"QUEUE_TREE": {
+			"kind": "choice",
+			"values": [
+				"always-on",
+				"on-switch-only",
+				"off"
+			],
+			"default": "on-switch-only",
+			"says": "draws the queue as a tree of threads rather than a numbered list, on the reply that raises an item off the open thread. `always-on` draws it in every reply, `off` in none. Say that only the branch being worked is drawn, the rest carrying a count, and that an item is opened by naming it rather than by its number"
+		}
+	}
+}

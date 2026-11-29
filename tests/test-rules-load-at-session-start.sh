@@ -79,20 +79,37 @@ printf "\nTest group: a settings file written before the rename is carried over\
 
 home="$TMPDIR/home/.unsolicited-text"
 mkdir -p "$home"
-rm -f "$home/settings"
+rm -f "$home/settings" "$home/settings.json" "$home/settings.old"
 printf 'UNSOLICITED_TEXT_PROSE_LINE_CEILING = 11\n' > "$home/config"
 moved_on
 printf '%s' "$payload" | env HOME="$TMPDIR/home" UNSOLICITED_TEXT_PLAIN=1 bash "$LOADER" >/dev/null 2>&1
 
-[ ! -f "$home/config" ] && [ -f "$home/settings" ]
+[ ! -f "$home/config" ] && [ "$(jq --raw-output '.PROSE_LINE_CEILING' "$home/settings.json" 2>/dev/null)" = "11" ]
 assert "the old file becomes the settings file" "$?" "it was not moved"
 
 printf 'UNSOLICITED_TEXT_PROSE_LINE_CEILING = 9\n' > "$home/config"
 moved_on
 printf '%s' "$payload" | env HOME="$TMPDIR/home" UNSOLICITED_TEXT_PLAIN=1 bash "$LOADER" >/dev/null 2>&1
 
-grep --quiet --fixed-strings '11' "$home/settings"
+[ "$(jq --raw-output '.PROSE_LINE_CEILING' "$home/settings.json" 2>/dev/null)" = "11" ]
 assert "and a settings file already there is not overwritten" "$?" "the old file won"
+
+printf "\nTest group: a settings file in the old shape becomes settings.json\n"
+
+rm -f "$home/config" "$home/settings.json" "$home/settings.old"
+printf 'UNSOLICITED_TEXT_PROSE_LINE_CEILING = 0\nUNSOLICITED_TEXT_QUEUE_EMOJI = on\n' > "$home/settings"
+moved_on
+printf '%s' "$payload" | env HOME="$TMPDIR/home" UNSOLICITED_TEXT_PLAIN=1 bash "$LOADER" >/dev/null 2>&1
+
+[ "$(jq --compact-output '{PROSE_LINE_CEILING, QUEUE_EMOJI}' "$home/settings.json" 2>/dev/null)" \
+  = '{"PROSE_LINE_CEILING":"0","QUEUE_EMOJI":"on"}' ]
+assert "every value is carried over, under its key without the prefix" "$?" \
+  "got $(cat "$home/settings.json" 2>/dev/null)"
+
+[ ! -f "$home/settings" ] && [ -f "$home/settings.old" ]
+assert "and the old file is kept beside it as settings.old" "$?" "it was left or lost"
+
+rm -f "$home/settings.json" "$home/settings.old"
 
 printf "\nTest group: a migration runs when the version moves, and not otherwise\n"
 
@@ -118,20 +135,19 @@ renamed="$(mktemp -d)"
 mkdir -p "$renamed/.unsolicited-text"
 
 migrated() {
+  rm -f "$renamed/.unsolicited-text/settings.json" "$renamed/.unsolicited-text/settings.old"
   printf 'UNSOLICITED_TEXT_UPDATE_CHECK_INTERVAL = %s\n' "$1" \
     > "$renamed/.unsolicited-text/settings"
   rm -f "$renamed/.unsolicited-text/state/applied-version"
   printf '{}' | env HOME="$renamed" bash "$LOADER" >/dev/null 2>&1
-  cat "$renamed/.unsolicited-text/settings"
+  jq --compact-output '{UPDATE_CHECK_DAYS, UPDATE_CHECK_INTERVAL}' "$renamed/.unsolicited-text/settings.json" 2>/dev/null
 }
 
-printf '%s' "$(migrated 172800)" \
-  | grep --quiet --line-regexp --fixed-strings 'UNSOLICITED_TEXT_UPDATE_CHECK_DAYS = 2'
+[ "$(migrated 172800)" = '{"UPDATE_CHECK_DAYS":"2","UPDATE_CHECK_INTERVAL":null}' ]
 assert "two days of seconds is rewritten as two days" "$?" \
   "the old key is left behind and the setting stops holding"
 
-printf '%s' "$(migrated 600)" \
-  | grep --quiet --line-regexp --fixed-strings 'UNSOLICITED_TEXT_UPDATE_CHECK_DAYS = 1'
+[ "$(migrated 600)" = '{"UPDATE_CHECK_DAYS":"1","UPDATE_CHECK_INTERVAL":null}' ]
 assert "anything under a day becomes one day" "$?" "a fraction of a day rounds to no check at all"
 
 rm -rf "$renamed"

@@ -37,29 +37,28 @@ assert_equal "an unwritten setting falls back" \
 printf "\nTest group: the config file under the plugin's own home\n"
 
 mkdir -p "$TMPDIR/home/.unsolicited-text"
-SETTINGS="$TMPDIR/home/.unsolicited-text/settings"
-cat > "$SETTINGS" <<'CONF'
-# the shape of a reply
-UNSOLICITED_TEXT_PROSE_LINE_CEILING = 12
-CONF
+SETTINGS="$TMPDIR/home/.unsolicited-text/settings.json"
 
-assert_equal "a value in ~/.unsolicited-text/settings is read" \
+# Writes one setting into the settings file, as the settings skill would.
+setting_written() {
+  jq --null-input --arg key "$1" --arg value "$2" '{($key): $value}' > "$SETTINGS"
+}
+
+setting_written PROSE_LINE_CEILING 12
+
+assert_equal "a value in ~/.unsolicited-text/settings.json is read" \
   "$(HOME="$TMPDIR/home" read_setting)" "12"
 
 assert_equal "the environment wins over the file" \
   "$(HOME="$TMPDIR/home" read_setting UNSOLICITED_TEXT_PROSE_LINE_CEILING=3)" "3"
 
-printf '%s\n' "#UNSOLICITED_TEXT_PROSE_LINE_CEILING=99" > "$SETTINGS"
-assert_equal "a commented-out setting is not a setting" \
-  "$(HOME="$TMPDIR/home" read_setting)" "8"
+printf 'UNSOLICITED_TEXT_PROSE_LINE_CEILING = 99\n' > "$SETTINGS"
+assert_equal "a file that is not JSON leaves the default alone" \
+  "$(HOME="$TMPDIR/home" read_setting 2>/dev/null)" "8"
 
-printf '\n\n   \n' > "$SETTINGS"
-assert_equal "blank lines leave the default alone" \
+printf '{}\n' > "$SETTINGS"
+assert_equal "an empty file leaves the default alone" \
   "$(HOME="$TMPDIR/home" read_setting)" "8"
-
-printf 'UNSOLICITED_TEXT_PROSE_LINE_CEILING=4\nUNSOLICITED_TEXT_PROSE_LINE_CEILING=6\n' > "$SETTINGS"
-assert_equal "the last assignment is the one that counts" \
-  "$(HOME="$TMPDIR/home" read_setting)" "6"
 
 printf "\nTest group: state sits under the same home, and moves with it\n"
 
@@ -84,7 +83,7 @@ payload="$(jq --null-input --compact-output --arg p "$transcript" \
 run_with_ceiling() {
   local notes="$TMPDIR/notes-$1"
   rm -rf "$notes"
-  printf '%s\n' "UNSOLICITED_TEXT_PROSE_LINE_CEILING=$1" > "$SETTINGS"
+  setting_written PROSE_LINE_CEILING "$1"
   (
     unset UNSOLICITED_TEXT_PROSE_LINE_CEILING
     printf '%s' "$payload" \
@@ -107,7 +106,7 @@ jq --null-input --compact-output --arg t "$(seq 1 10 | sed 's/^/point /')" \
 run_long_with_ceiling() {
   local notes="$TMPDIR/long-notes-$1"
   rm -rf "$notes"
-  printf '%s\n' "UNSOLICITED_TEXT_PROSE_LINE_CEILING=$1" > "$SETTINGS"
+  setting_written PROSE_LINE_CEILING "$1"
   (
     unset UNSOLICITED_TEXT_PROSE_LINE_CEILING
     jq --null-input --compact-output --arg p "$long_transcript" \
@@ -126,7 +125,7 @@ assert_equal "and a number counts against itself" \
 printf "\nTest group: on and off are read whatever the case\n"
 
 emoji_with() {
-  printf '%s\n' "UNSOLICITED_TEXT_QUEUE_EMOJI=$1" > "$SETTINGS"
+  setting_written QUEUE_EMOJI "$1"
   (
     unset UNSOLICITED_TEXT_QUEUE_EMOJI
     printf '{"hook_event_name":"SessionStart"}' \
@@ -156,7 +155,7 @@ assert_equal "every key a hook reads is declared in plugin.json" "$undeclared" "
 
 printf "\nTest group: the rules reach the session carrying that same ceiling\n"
 
-printf '%s\n' "UNSOLICITED_TEXT_PROSE_LINE_CEILING=12" > "$SETTINGS"
+setting_written PROSE_LINE_CEILING 12
 start_payload="$(jq --null-input --compact-output \
   '{hook_event_name:"SessionStart",session_id:"test-config",source:"startup"}')"
 printed="$(

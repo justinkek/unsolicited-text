@@ -8,7 +8,9 @@ case "$payload" in
   *) reprint=1 ;;
 esac
 
+# The Antigravity build ships rules/ as sdk-rules/.
 rules="$(dirname "$0")/../rules/reply-shape.md"
+[ -f "$rules" ] || rules="$(dirname "$0")/../sdk-rules/reply-shape.md"
 [ -f "$rules" ] || exit 0
 
 . "$(dirname "$0")/lib/settings-lib.sh"
