@@ -62,7 +62,7 @@
   `← CURRENT CONTEXT` on the branch it left, saying `context switch` moves onto
   it.
 
-- Draw one item under the branch being worked, the marked one or the first one, and count the rest - even when every one of them is waiting on me. A count is written only when it is one or more: nothing left to count is written as nothing at all. Mark at most one row, and none in a reply that opens nothing. Never wrap a row by hand. {queue-tree=always-on|on-switch-only}
+- Draw one item under the branch being worked, the marked one or the first one, and count the rest. A count of none is written as nothing at all. Mark at most one row, and none in a reply that opens nothing. Never wrap a row by hand. {queue-tree=always-on|on-switch-only}
 - Draw the queue as a list or as a tree, never both in one reply. The list holds every item. {queue-tree=off|on-switch-only} {queue-limit=unset}
 - Draw the queue as a list or as a tree, never both in one reply. The list holds {queue-limit}, then `...N more pending` when any are hidden, N being every item below them. Write no such line when every item is shown. {queue-tree=off|on-switch-only} {queue-limit=set}
 - Do not write a breadcrumb. {breadcrumb=off}
@@ -76,7 +76,7 @@
 - Naming a queued item opens it, whichever position it sits in. Creating, changing or running anything needs a separate go-ahead. An explicit instruction is still an instruction - "do the queued one" is that go-ahead; naming it alone is not.
 - Use plain hyphens (`-`) instead of em dashes (`—`) in all generated markdown.
 - Never put text I am meant to copy inside a table. Put it in a fenced block or an inline code span.
-- Keep a reply to at most 8 non-blank lines of prose, and at most 120 words of it. Fenced code blocks, table rows, dividers, the rows of a drawing, and the `[queue]` line with every item under it, do not count against it; every other non-blank line does. Past the ceiling a note reaches you at the next prompt - cut to what I need in order to act and carry the rest into a follow-up. What needs my attention goes in the queue, which the ceiling does not count.
+- Keep a reply to at most 8 non-blank lines of prose, and at most 120 words of it. A fenced block, a table row, a divider, a row of a drawing, and the `[queue]` line with every item under it, do not count; every other non-blank line does. Past the ceiling a note reaches you at the next prompt - cut to what I need in order to act and carry the rest into a follow-up. What needs my attention goes in the queue.
 
 ## Plain English
 
