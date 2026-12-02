@@ -15,8 +15,11 @@ jobs:
       - uses: actions/checkout@v4
 
       # The build is the SDK's, so it has to be here to run.
-      - name: Fetch the SDK
-        run: git clone --depth 1 https://github.com/justinkek/ai-plugin-sdk ../ai-plugin-sdk
+      - name: Fetch the SDK this plugin was built with
+        run: |
+          asked="$(jq --raw-output '."ai-plugin-sdk".version' plugin.json)"
+          git clone --depth 1 --branch "v$asked" \
+            https://github.com/justinkek/ai-plugin-sdk ../ai-plugin-sdk
 
       - name: Install shellcheck and jq
         run: sudo apt-get update && sudo apt-get install --yes shellcheck jq
