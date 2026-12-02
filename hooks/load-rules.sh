@@ -30,7 +30,7 @@ rewrite="s/at most [0-9][0-9]* non-blank lines\{0,1\} of prose/at most $lines no
 rewrite="$rewrite;s/at most [0-9][0-9]* words\{0,1\} of it/at most $words $word_word of it/"
 
 if ! queue_emoji; then
-  for emoji in ❓ 🔍 🚦 🌱 💤; do
+  for emoji in ❓ 🔍 🚦 🌱 ⏳ 💤; do
     rewrite="$rewrite;s/$emoji //g"
   done
 fi
