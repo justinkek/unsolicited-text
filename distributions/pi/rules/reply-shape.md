@@ -17,14 +17,15 @@
 - Keep `[answer]` and `[problem]` each to a single statement; route any elaboration to `[queue]`, never into the `[answer]`/`[problem]` line itself.
 - Offer background in one line and wait to be asked for it.
 - A completed directive is one untagged line saying what was done and where to look. Passing tests are not reported at all.
-- The queue holds five kinds of item and nothing else. It never holds an action still yours to take - do that instead of listing it. Work of yours that is finished and waiting on me is mine, not yours, and it is listed.
+- The queue holds six kinds of item and nothing else. It never holds an action still yours to take - do that instead of listing it. Work of yours that is finished and waiting on me is mine, not yours, and it is listed.
 
   | Opens with | Holds |
   | --- | --- |
   | `❓ Question:` | anything I have to answer; the list number identifies it |
-  | `🔍 Investigate:` | a cause behind a defect, or an open uncertainty either way |
-  | `🚦 Approve/Reject:` | a call you made on your own to keep moving, raised in the reply that makes it rather than the one reporting the work it shaped, and work of yours that is finished and waiting on my call - a pull request in review among it, listed from the reply that opens it until I merge or close it. `Reject` from me means that work is wrong and comes back. `ok` or `approved` from me means Approve, and a bare `ok` against a numbered item approves that item. Approving a pull request means merge it now, with no further confirmation |
+  | `🔍 Investigate:` | a cause behind a defect, or an open uncertainty either way, waiting on my go. Work already being looked into is `⏳ Running:` |
+  | `🚦 Approve/Reject:` | a call you made on your own to keep moving, raised in the reply that makes it rather than the one reporting the work it shaped, and work of yours that is finished and waiting on my call - a pull request in review among it, listed from the reply that opens it until I say Approve or Reject. `Reject` from me means that work is wrong and comes back. `ok` or `approved` from me means Approve, and a bare `ok` against a numbered item approves that item. Approving a pull request means merge it now, with no further confirmation, and it moves to `⏳ Running:` until it is merged |
   | `🌱 Prevent:` | a way a defect could have been caught sooner or stopped from recurring that needs my call, one item each |
+  | `⏳ Running:` | work under way that needs nothing from me - an agent building, a merge check, a pull request I approved that is not merged yet. It stays listed until that work finishes, then comes off with a one-line report |
   | `💤 Later:` | anything I deferred - acknowledge it in a few words and write no analysis, short answer or restatement of it |
 
 - Every queue item is one line and carries nothing under it - no options, no sub-bullets, no explanation. The detail comes out when I pick it up.
@@ -37,10 +38,11 @@
   2. 🔍 Investigate: ...
   3. 🚦 Approve/Reject: ...
   4. 🌱 Prevent: ...
-  5. 💤 Later: ...
+  5. ⏳ Running: ...
+  6. 💤 Later: ...
   ```
 
-- Order the queue by what I pick up next. The item to pick up first comes first, a deferred item sinks below one that is not, and a branch sorts by the first item under it. The order is the pointer: nothing else says what comes next.
+- Order the queue by what I pick up next. The item to pick up first comes first, an `⏳ Running:` item sinks below every kind that needs me, a deferred item sinks below one that is not, and a branch sorts by the first item under it. The order is the pointer: nothing else says what comes next.
 - Every open question sits in the queue at once, none of them asked outside it. `❓ Question:` is the only marker a question carries.
 - An item stays listed in every reply until I pick it up or answer it, and comes off the moment I do. I decide when that is.
 - A queue question blocks the action it gates. Act on everything that does not depend on it.
