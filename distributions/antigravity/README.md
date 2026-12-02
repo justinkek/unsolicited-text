@@ -46,6 +46,17 @@ Antigravity keeps whether a plugin is turned on in its own `config.json`, and
 your settings are in `~/.unsolicited-text`, so the update touches neither. Start a new
 conversation to be given the new copy.
 
+## Trying a branch
+
+Install a branch or a tag in place of the released version by naming it on the
+clone, and otherwise following the install steps above:
+
+    git clone --depth 1 --branch <branch-or-tag> https://github.com/justinkek/unsolicited-text "${TMPDIR:-/tmp}/unsolicited-text-install"
+
+To go back to the released version, run the install steps as they are written.
+Your settings live in `~/.unsolicited-text` and neither the install nor the update touches
+them.
+
 ## Uninstalling
 
     agy plugin uninstall unsolicited-text
