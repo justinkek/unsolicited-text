@@ -17,7 +17,7 @@ let started = false;
 
 function spawnHook(script: string, payload: Record<string, unknown>): string {
 	try {
-		return execFileSync("bash", [join(hooks, script)], {
+		return execFileSync("bash", [join(hooks, "unless-paused.sh"), join(hooks, script)], {
 			input: JSON.stringify({ session_id: session, ...payload }),
 			env: { ...process.env, UNSOLICITED_TEXT_STOP_NOTE_DIRECTORY: notes },
 			encoding: "utf8",

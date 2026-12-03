@@ -5,11 +5,11 @@
 				"hooks": [
 					{
 						"type": "command",
-						"command": "bash \"${PLUGIN_ROOT}/hooks/load-rules.sh\""
+						"command": "bash \"${PLUGIN_ROOT}/hooks/unless-paused.sh\" \"${PLUGIN_ROOT}/hooks/load-rules.sh\""
 					},
 					{
 						"type": "command",
-						"command": "bash \"${PLUGIN_ROOT}/hooks/mark-session-started.sh\""
+						"command": "bash \"${PLUGIN_ROOT}/hooks/unless-paused.sh\" \"${PLUGIN_ROOT}/hooks/mark-session-started.sh\""
 					}
 				]
 			}
@@ -19,19 +19,19 @@
 				"hooks": [
 					{
 						"type": "command",
-						"command": "bash \"${PLUGIN_ROOT}/hooks/note-a-new-version.sh\""
+						"command": "bash \"${PLUGIN_ROOT}/hooks/unless-paused.sh\" \"${PLUGIN_ROOT}/hooks/note-a-new-version.sh\""
 					},
 					{
 						"type": "command",
-						"command": "bash \"${PLUGIN_ROOT}/hooks/print-session-start-if-missed.sh\""
+						"command": "bash \"${PLUGIN_ROOT}/hooks/unless-paused.sh\" \"${PLUGIN_ROOT}/hooks/print-session-start-if-missed.sh\""
 					},
 					{
 						"type": "command",
-						"command": "bash \"${PLUGIN_ROOT}/hooks/remind-response-length.sh\""
+						"command": "bash \"${PLUGIN_ROOT}/hooks/unless-paused.sh\" \"${PLUGIN_ROOT}/hooks/remind-response-length.sh\""
 					},
 					{
 						"type": "command",
-						"command": "bash \"${PLUGIN_ROOT}/hooks/replay-notes.sh\""
+						"command": "bash \"${PLUGIN_ROOT}/hooks/unless-paused.sh\" \"${PLUGIN_ROOT}/hooks/replay-notes.sh\""
 					}
 				]
 			}
@@ -41,11 +41,11 @@
 				"hooks": [
 					{
 						"type": "command",
-						"command": "bash \"${PLUGIN_ROOT}/hooks/note-long-reply.sh\""
+						"command": "bash \"${PLUGIN_ROOT}/hooks/unless-paused.sh\" \"${PLUGIN_ROOT}/hooks/note-long-reply.sh\""
 					},
 					{
 						"type": "command",
-						"command": "bash \"${PLUGIN_ROOT}/hooks/note-long-queue.sh\""
+						"command": "bash \"${PLUGIN_ROOT}/hooks/unless-paused.sh\" \"${PLUGIN_ROOT}/hooks/note-long-queue.sh\""
 					}
 				]
 			}

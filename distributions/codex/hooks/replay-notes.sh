@@ -7,6 +7,7 @@ payload="$(cat)"
 command -v jq >/dev/null 2>&1 || exit 0
 
 . "$(dirname "$0")/lib/notes.sh"
+. "$(dirname "$0")/lib/state.sh"
 . "$(dirname "$0")/lib/say.sh"
 
 session_id="$(hook_field "$payload" session_id)"
