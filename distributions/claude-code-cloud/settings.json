@@ -9,11 +9,11 @@
 					},
 					{
 						"type": "command",
-						"command": "bash \"/opt/unsolicited-text/distributions/claude-code-cloud/hooks/load-rules.sh\""
+						"command": "bash \"/opt/unsolicited-text/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/unsolicited-text/distributions/claude-code-cloud/hooks/load-rules.sh\""
 					},
 					{
 						"type": "command",
-						"command": "bash \"/opt/unsolicited-text/distributions/claude-code-cloud/hooks/mark-session-started.sh\""
+						"command": "bash \"/opt/unsolicited-text/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/unsolicited-text/distributions/claude-code-cloud/hooks/mark-session-started.sh\""
 					}
 				]
 			}
@@ -23,19 +23,19 @@
 				"hooks": [
 					{
 						"type": "command",
-						"command": "bash \"/opt/unsolicited-text/distributions/claude-code-cloud/hooks/note-a-new-version.sh\""
+						"command": "bash \"/opt/unsolicited-text/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/unsolicited-text/distributions/claude-code-cloud/hooks/note-a-new-version.sh\""
 					},
 					{
 						"type": "command",
-						"command": "bash \"/opt/unsolicited-text/distributions/claude-code-cloud/hooks/print-session-start-if-missed.sh\""
+						"command": "bash \"/opt/unsolicited-text/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/unsolicited-text/distributions/claude-code-cloud/hooks/print-session-start-if-missed.sh\""
 					},
 					{
 						"type": "command",
-						"command": "bash \"/opt/unsolicited-text/distributions/claude-code-cloud/hooks/remind-response-length.sh\""
+						"command": "bash \"/opt/unsolicited-text/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/unsolicited-text/distributions/claude-code-cloud/hooks/remind-response-length.sh\""
 					},
 					{
 						"type": "command",
-						"command": "bash \"/opt/unsolicited-text/distributions/claude-code-cloud/hooks/replay-notes.sh\""
+						"command": "bash \"/opt/unsolicited-text/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/unsolicited-text/distributions/claude-code-cloud/hooks/replay-notes.sh\""
 					}
 				]
 			}
@@ -45,11 +45,11 @@
 				"hooks": [
 					{
 						"type": "command",
-						"command": "bash \"/opt/unsolicited-text/distributions/claude-code-cloud/hooks/note-long-reply.sh\""
+						"command": "bash \"/opt/unsolicited-text/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/unsolicited-text/distributions/claude-code-cloud/hooks/note-long-reply.sh\""
 					},
 					{
 						"type": "command",
-						"command": "bash \"/opt/unsolicited-text/distributions/claude-code-cloud/hooks/note-long-queue.sh\""
+						"command": "bash \"/opt/unsolicited-text/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/unsolicited-text/distributions/claude-code-cloud/hooks/note-long-queue.sh\""
 					}
 				]
 			}

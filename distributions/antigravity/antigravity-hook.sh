@@ -49,6 +49,8 @@ conversation="$(jq --raw-output '.conversationId // "" | tostring' <<< "$payload
 safe="$(printf '%s' "$conversation" | tr -c 'A-Za-z0-9_-' '_')"
 carried="$PLUGIN_STATE/antigravity/carried/${safe:-none}"
 
+if plugin_paused "${safe:-none}"; then nothing; exit 0; fi
+
 # Antigravity has no event for a prompt. PreInvocation comes before every model
 # call, and one prompt can be many of those, so the prompt hooks run once for
 # each run of the agent loop: the first call of it, and again whenever the

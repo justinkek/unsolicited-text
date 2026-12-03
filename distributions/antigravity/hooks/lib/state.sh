@@ -13,3 +13,6 @@
 . "${BASH_SOURCE[0]%/*}/state/plugin_marked.sh"
 . "${BASH_SOURCE[0]%/*}/state/plugin_mark.sh"
 . "${BASH_SOURCE[0]%/*}/state/plugin_mark_once.sh"
+. "${BASH_SOURCE[0]%/*}/state/plugin_pause_requested.sh"
+. "${BASH_SOURCE[0]%/*}/state/plugin_resume_requested.sh"
+. "${BASH_SOURCE[0]%/*}/state/plugin_paused.sh"
