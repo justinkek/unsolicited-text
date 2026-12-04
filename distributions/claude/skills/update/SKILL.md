@@ -73,7 +73,7 @@ Open the plus menu, then Plugins, then Manage plugins, and update it there.
 
 ## Note
 
-Rendered from unsolicited-text 0.8.0. Say that version when asked which one is
+Rendered from unsolicited-text 0.9.0. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 
