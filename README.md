@@ -149,6 +149,8 @@ On unless you turn it off: a terminal with no emoji font shows a box instead.
 
 ## 3. Install
 
+<!-- ai-plugin-sdk install -->
+
 Copy/paste into your CLI prompt:
 
 ```text
@@ -159,6 +161,8 @@ Or 🔗 [check the installation instructions](INSTALL.md).
 
 See 🔗 [product compatibility](COMPATIBILITY.md) for what installation,
 hooks and reloads support on each product and surface.
+
+<!-- ai-plugin-sdk install end -->
 
 ## 4. How it works
 
