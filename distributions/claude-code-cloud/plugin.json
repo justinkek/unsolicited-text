@@ -1,12 +1,12 @@
 {
 	"name": "unsolicited-text",
-	"version": "0.9.0",
+	"version": "0.9.1",
 	"description": "Consent is important.",
 	"displayName": "unsolicited-text",
 	"license": "MIT",
 	"repository": "justinkek/unsolicited-text",
 	"ai-plugin-sdk": {
-		"version": "0.11.0"
+		"version": "0.12.0"
 	},
 	"author": {
 		"name": "Justin Kek",

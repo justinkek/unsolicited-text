@@ -35,7 +35,6 @@ if ! queue_emoji; then
   done
 fi
 
-# A rule tagged with a setting is kept only when that setting holds; the rest go.
 if breadcrumb; then
   keep="breadcrumb=on"
 else
@@ -57,28 +56,10 @@ else
   keep="$keep queue-limit=unset"
 fi
 
-for tag in $(grep --only-matching '{[a-z][a-z|-]*=[a-z][a-z|-]*}' "$rules" | tr -d '{}' | sort --unique); do
-  held=""
-  for value in $(printf '%s' "${tag#*=}" | tr '|' ' '); do
-    case " $keep " in
-      *" ${tag%%=*}=$value "*) held=1 ;;
-    esac
-  done
-  if [ -n "$held" ]; then
-    rewrite="$rewrite;s/ {$tag}//"
-  else
-    rewrite="$rewrite;/{$tag}/s/.*/@@drop@@/"
-  fi
-done
-
 printed() {
   [ -n "$reprint" ] && printf 'These unsolicited-text rules replace the unsolicited-text rules printed earlier in this session, and nothing else.\n\n'
 
-  sed "$rewrite" "$rules" | awk '
-    /^@@drop@@$/ { dropping = 1; next }
-    dropping && ($0 ~ /^[[:space:]]*$/ || $0 ~ /^[[:space:]]/) { next }
-    { dropping = 0; print }
-  '
+  rules_filtered "$rules" $keep | sed "$rewrite"
 
   if ! onboarding_is_done; then
     if queue_emoji; then
