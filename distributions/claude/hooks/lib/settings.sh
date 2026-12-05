@@ -24,3 +24,4 @@
 . "${BASH_SOURCE[0]%/*}/settings/setting_on.sh"
 . "${BASH_SOURCE[0]%/*}/settings/setting_is_set.sh"
 . "${BASH_SOURCE[0]%/*}/settings/settings_converted.sh"
+. "${BASH_SOURCE[0]%/*}/settings/rules_filtered.sh"
