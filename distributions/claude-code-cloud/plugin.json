@@ -1,6 +1,6 @@
 {
 	"name": "unsolicited-text",
-	"version": "0.9.2",
+	"version": "0.10.0",
 	"description": "Consent is important.",
 	"displayName": "unsolicited-text",
 	"license": "MIT",
@@ -13,7 +13,8 @@
 		"email": "57725347+justinkek@users.noreply.github.com"
 	},
 	"ships": [
-		"rules"
+		"rules",
+		"skills"
 	],
 	"hooks": {
 		"session_start": [
@@ -58,6 +59,11 @@
 			"kind": "switch",
 			"default": "off",
 			"says": "`on` opens every reply with the thread being worked on, `unsolicited-text \u203a settings \u203a breadcrumb`. Say that a session with one thread open shows nothing"
+		},
+		"HTML_EXPLAINER": {
+			"kind": "switch",
+			"default": "on",
+			"says": "`on` offers an html page as well as a text diagram when you are confused. `off` offers the text diagram alone"
 		},
 		"QUEUE_TREE": {
 			"kind": "choice",

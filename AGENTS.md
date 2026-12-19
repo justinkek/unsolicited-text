@@ -45,6 +45,7 @@ have been editing, they mean what they say: run `logo/render` or `demo/record`.
 | what the settings skill tells the user | `plugin.json` - the SDK writes the skill from it |
 | which hooks run on which event | `plugin.json` |
 | what an older version left behind | `hooks/migrations.sh` |
+| the steps for writing the html explainer and its page layout | `skills/explain/` |
 | how each install method works | `clients/<client>/install.md`, with `update.md`, `uninstall.md`, `reload.md`, `settings.md` and `support.md` beside it. Each builds a section of that distribution's README; `INSTALL.md` is the table pointing at them |
 | what an install copies | nothing by hand - `distributions/` is built by `./build` from the sources above |
 | the rules a session without hooks reads | nothing by hand - `./build` runs the render beside the reload skill |

@@ -5,7 +5,7 @@ description: Print what unsolicited-text puts into a session at its start, when 
 
 # Reloading unsolicited-text
 
-Rendered from unsolicited-text 0.9.2. Say that version when asked which one
+Rendered from unsolicited-text 0.10.0. Say that version when asked which one
 is installed, and say it is the version this file was built from rather than one
 read off disk.
 
@@ -114,8 +114,9 @@ Everything you write for a person to read - chat replies, commit messages, PR de
 - Expand an abbreviation the first time it appears, unless I do not have to decode it.
 - State the rule, not why it was wanted. A clause saying what does not count as following the rule is not a reason - it stays.
 - Show a format, do not describe it.
-- When I do not understand, explain with a text diagram.
+- When I say I am confused, or we have gone back and forth on a complicated topic, in a chat, a comment or while refining a page, offer two numbered options: a text diagram (Recommended) or an html page. Write nothing more until I choose. Write the page with the `explain` skill, only when I choose it.
 - One meaning per word, one statement per sentence, the active voice for an instruction. A name that already exists is written as code and stays as it is.
+- Name every thing by its real name, never by a stand-in such as "kind A", "type 1" or "the first one".
 
 ## Pre-send checklist
 
