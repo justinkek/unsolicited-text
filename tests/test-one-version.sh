@@ -39,6 +39,9 @@ for manifest in distributions/claude/.claude-plugin/plugin.json distributions/co
 done
 
 for skill in "$REPOSITORY"/distributions/*/skills/*/SKILL.md; do
+  # A skill this plugin writes itself under skills/ is copied, not rendered, so
+  # it carries no version stamp.
+  [ -d "$REPOSITORY/skills/$(basename "$(dirname "$skill")")" ] && continue
   grep --quiet --fixed-strings "unsolicited-text $declared" "$skill"
   assert "${skill#$REPOSITORY/} was rendered from $declared" "$?" \
     "it names another version, and a session asked which one is installed would report that one - run ./build"

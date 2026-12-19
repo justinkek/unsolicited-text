@@ -18,6 +18,7 @@ plugin_setting_default() {
     QUEUE_MAX_VISIBLE_ITEMS) printf '%s' '' ;;
     QUEUE_EMOJI) printf '%s' 'on' ;;
     BREADCRUMB) printf '%s' 'off' ;;
+    HTML_EXPLAINER) printf '%s' 'on' ;;
     QUEUE_TREE) printf '%s' 'on-switch-only' ;;
   esac
 }
@@ -33,6 +34,7 @@ plugin_setting_kind() {
     QUEUE_MAX_VISIBLE_ITEMS) printf '%s' 'count' ;;
     QUEUE_EMOJI) printf '%s' 'switch' ;;
     BREADCRUMB) printf '%s' 'switch' ;;
+    HTML_EXPLAINER) printf '%s' 'switch' ;;
     QUEUE_TREE) printf '%s' 'choice' ;;
   esac
 }
@@ -56,6 +58,7 @@ plugin_session_start_hooks() {
 plugin_shipped_as() {
   case "$1" in
     rules) printf '%s' rules ;;
+    skills) printf '%s' skills ;;
     *) printf '%s' "$1" ;;
   esac
 }

@@ -44,6 +44,12 @@ fi
 
 keep="$keep queue-tree=$(queue_tree)"
 
+if html_explainer; then
+  keep="$keep html-explainer=on"
+else
+  keep="$keep html-explainer=off"
+fi
+
 visible="$(queue_visible_items)"
 if [ -n "$visible" ]; then
   keep="$keep queue-limit=set"

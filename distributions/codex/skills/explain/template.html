@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOPIC - explainer</title>
+<style>
+  :root {
+    --ink: #1f2933; --muted: #5b6770; --line: #cbd2d9; --paper: #ffffff; --wash: #f4f6f8;
+    --blue: #2563eb; --green: #15803d; --amber: #b45309;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--wash); }
+  h1 { margin: 0 0 4px; font-size: 24px; }
+  .lede { margin: 0 0 20px; color: var(--muted); }
+  input.tab { position: absolute; opacity: 0; pointer-events: none; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 2px solid var(--line); }
+  .tabs label { padding: 8px 16px; cursor: pointer; border: 1px solid var(--line); border-bottom: 0; border-radius: 6px 6px 0 0; background: var(--paper); color: var(--muted); }
+  #tab-1:checked ~ .tabs label[for="tab-1"],
+  #tab-2:checked ~ .tabs label[for="tab-2"],
+  #tab-3:checked ~ .tabs label[for="tab-3"],
+  #tab-4:checked ~ .tabs label[for="tab-4"] { color: var(--ink); font-weight: 600; box-shadow: inset 0 3px 0 var(--blue); }
+  #tab-1:focus-visible ~ .tabs label[for="tab-1"],
+  #tab-2:focus-visible ~ .tabs label[for="tab-2"],
+  #tab-3:focus-visible ~ .tabs label[for="tab-3"],
+  #tab-4:focus-visible ~ .tabs label[for="tab-4"] { outline: 2px solid var(--blue); }
+  .panel { display: none; background: var(--paper); border: 1px solid var(--line); border-top: 0; padding: 20px; }
+  #tab-1:checked ~ .panels #panel-1,
+  #tab-2:checked ~ .panels #panel-2,
+  #tab-3:checked ~ .panels #panel-3,
+  #tab-4:checked ~ .panels #panel-4 { display: block; }
+  .panel h2 { margin: 0 0 6px; font-size: 18px; }
+  .panel p { margin: 0 0 14px; }
+  figure.diagram { margin: 0 0 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+  figure.diagram > svg { flex: 1 1 420px; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+  figcaption.key { flex: 0 1 240px; font-size: 14px; border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; background: var(--wash); }
+  .key strong { display: block; margin-bottom: 6px; }
+  .key div { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+  .key svg { flex: none; width: 36px; height: 16px; }
+  .box { fill: #fff; stroke: var(--blue); stroke-width: 2; }
+  .box.done { stroke: var(--green); }
+  .box.opt { stroke: var(--amber); }
+  .arrow { stroke: var(--ink); stroke-width: 2; fill: none; }
+  .arrow.dotted { stroke-dasharray: 6 4; }
+  text { font: 14px system-ui, sans-serif; fill: var(--ink); }
+</style>
+</head>
+<body>
+<h1>TOPIC</h1>
+<p class="lede">One sentence on what this page explains.</p>
+
+<input class="tab" type="radio" name="level" id="tab-1" checked>
+<input class="tab" type="radio" name="level" id="tab-2">
+<input class="tab" type="radio" name="level" id="tab-3">
+<input class="tab" type="radio" name="level" id="tab-4">
+<div class="tabs">
+  <label for="tab-1">Overview</label>
+  <label for="tab-2">Level 2: NAME</label>
+  <label for="tab-3">Level 3: NAME</label>
+  <label for="tab-4">Level 4: NAME</label>
+</div>
+
+<div class="panels">
+  <section class="panel" id="panel-1">
+    <h2>Overview</h2>
+    <p>One or two sentences.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 420 100" role="img" aria-label="DESCRIPTION">
+        <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2933"/></marker></defs>
+        <rect class="box" x="10" y="30" width="140" height="40" rx="6"/><text x="80" y="55" text-anchor="middle">REAL NAME</text>
+        <line class="arrow" x1="150" y1="50" x2="270" y2="50" marker-end="url(#head)"/>
+        <rect class="box done" x="270" y="30" width="140" height="40" rx="6"/><text x="340" y="55" text-anchor="middle">REAL NAME</text>
+      </svg>
+      <figcaption class="key">
+        <strong>Key</strong>
+        <div><svg viewBox="0 0 36 16"><rect class="box" x="2" y="2" width="32" height="12" rx="3"/></svg>what this colour means</div>
+        <div><svg viewBox="0 0 36 16"><rect class="box done" x="2" y="2" width="32" height="12" rx="3"/></svg>what this colour means</div>
+        <div><svg viewBox="0 0 36 16"><line class="arrow" x1="2" y1="8" x2="34" y2="8"/></svg>what this line means</div>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="panel" id="panel-2">
+    <h2>Level 2</h2>
+    <p>One or two sentences.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 420 100" role="img" aria-label="DESCRIPTION"></svg>
+      <figcaption class="key"><strong>Key</strong><div>one row for each colour, line and marker</div></figcaption>
+    </figure>
+  </section>
+  <section class="panel" id="panel-3">
+    <h2>Level 3</h2>
+    <p>One or two sentences.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 420 100" role="img" aria-label="DESCRIPTION"></svg>
+      <figcaption class="key"><strong>Key</strong><div>one row for each colour, line and marker</div></figcaption>
+    </figure>
+  </section>
+  <section class="panel" id="panel-4">
+    <h2>Level 4</h2>
+    <p>One or two sentences.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 420 100" role="img" aria-label="DESCRIPTION"></svg>
+      <figcaption class="key"><strong>Key</strong><div>one row for each colour, line and marker</div></figcaption>
+    </figure>
+  </section>
+</div>
+</body>
+</html>
